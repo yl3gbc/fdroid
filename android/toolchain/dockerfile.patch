@@ -1,0 +1,22 @@
+diff --git a/docker/Dockerfile b/docker/Dockerfile
+index cd63e2a..6021ef4 100644
+--- a/docker/Dockerfile
++++ b/docker/Dockerfile
+@@ -63,13 +63,17 @@ RUN sudo ln -s /home/$USER/Tools/QtCreator/bin/qtcreator.sh /usr/local/bin/qtcre
+ WORKDIR /home/$USER/src
+ RUN git clone https://github.com/analogdevicesinc/gnuradio-android.git --branch gnuradio-3.10-android
+ WORKDIR /home/$USER/src/gnuradio-android
++RUN git config --global url."https://github.com/openssl/openssl.git".insteadOf "git://git.openssl.org/openssl.git"
+ RUN ./init_env.sh
+ RUN ./build_python_modules.sh install_deps
+ RUN ./build_python_modules.sh build_python
+ RUN ./build_dependencies.sh first_stage
+ 
+ RUN ./build_python_modules.sh download_pyqt5
++RUN printf "cython<3\nsetuptools<=65.3.0\nsip<6.7\npyqt-builder<1.14\n" > /home/analog/pip-constraints.txt
++ENV PIP_CONSTRAINT=/home/analog/pip-constraints.txt
+ RUN ./build_python_modules.sh build_venv
++RUN sed -i "s|boostorg.jfrog.io/artifactory/main|archives.boost.io|" Boost-for-Android/build-android.sh
+ RUN ./build_dependencies.sh second_stage
+ 
+ 

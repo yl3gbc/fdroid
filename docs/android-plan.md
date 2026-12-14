@@ -18,8 +18,8 @@ Sources: yl3gbc/satnogs-yl3gbc-mod (add-ons) and the official SatNOGS GitLab.
 - RSP1A: SDRplay had an Android API (2.x); API 3.x on Android still to check.
 
 ## Stages
-1. [ ] GNU Radio 3.10 toolchain for arm64 (from the Scopy Android build) - next
-2. [ ] SoapySDR + RTL/Airspy/HackRF via file descriptor; RSP1A path
+1. [x] GNU Radio 3.10 toolchain for arm64 (android/toolchain)
+2. [ ] SoapySDR + RTL/Airspy/HackRF via file descriptor; RSP1A path - next
 3. [ ] gr-satellites, satnogs-flowgraphs (GitLab) + Soniks chains
 4. [ ] satnogs-client (Python) embedded in the APK; station.env settings
 5. [ ] Add-ons (antenna-guard etc.): install.sh/start.sh logic in APK start-up
